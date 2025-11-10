@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Me A Te Ajudar - Jogo de Análise de Atendimento</title>
+    <title>Me Ajude a Te Ajudar - Jogo de Análise de Atendimento</title>
     <link rel="stylesheet" href="style.css">
     <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23DE0078' rx='15'/><text x='50' y='60' font-family='Arial' font-size='40' fill='white' text-anchor='middle'>M</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -13,14 +13,16 @@
     <header class="header">
         <div class="container">
             <div class="logo">
-                <span class="logo-icon">M</span>
-                <span class="logo-text">Me A Te Ajudar</span>
+                <span class="logo-icon">💡</span>
+                <span class="logo-text">Me Ajude a Te Ajudar</span>
             </div>
             <nav class="nav">
                 <a href="#home" class="nav-link active">Início</a>
                 <a href="#como-funciona" class="nav-link">Como Funciona</a>
-                <a href="#atendimentos" class="nav-link">Atendimentos</a>
-                <a href="#minhas-analises" class="nav-link">Minhas Análises</a>
+                <a href="#casos" class="nav-link">Casos</a>
+                <a href="#videos" class="nav-link">Vídeos</a>
+                <a href="#beneficios" class="nav-link">Benefícios</a>
+                <a href="#contato" class="nav-link">Contato</a>
             </nav>
             <div class="header-controls">
                 <button class="theme-toggle" id="themeToggle" title="Alternar tema">
@@ -40,8 +42,10 @@
         <nav class="mobile-nav">
             <a href="#home" class="mobile-nav-link active">Início</a>
             <a href="#como-funciona" class="mobile-nav-link">Como Funciona</a>
-            <a href="#atendimentos" class="mobile-nav-link">Atendimentos</a>
-            <a href="#minhas-analises" class="mobile-nav-link">Minhas Análises</a>
+            <a href="#casos" class="mobile-nav-link">Casos</a>
+            <a href="#videos" class="mobile-nav-link">Vídeos</a>
+            <a href="#beneficios" class="mobile-nav-link">Benefícios</a>
+            <a href="#contato" class="mobile-nav-link">Contato</a>
         </nav>
     </div>
 
@@ -56,25 +60,40 @@
         </div>
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge">🎮 Jogo de Análise de Atendimento</div>
+                <div class="hero-badge">🎮 Jogo Educativo de Atendimento</div>
                 <h1 class="hero-title">
-                    <span class="title-line">Me A Te</span>
-                    <span class="title-line highlight">Ajudar</span>
+                    <span class="title-line">Me Ajude a</span>
+                    <span class="title-line highlight">Te Ajudar</span>
                 </h1>
-                <p class="hero-subtitle">Analise situações reais de atendimento e descubra como melhorar a experiência do cliente</p>
+                <p class="hero-subtitle">Desenvolva suas habilidades de atendimento ao cliente analisando situações reais e descobrindo como transformar experiências negativas em momentos memoráveis</p>
                 
+                <div class="hero-actions">
+                    <a href="#casos" class="cta-button">
+                        <span>Ver Casos Práticos</span>
+                        <span class="icon">🚀</span>
+                    </a>
+                    <a href="#como-funciona" class="cta-button secondary">
+                        <span>Como Funciona</span>
+                        <span class="icon">❓</span>
+                    </a>
+                </div>
+
                 <div class="hero-stats">
                     <div class="stat-item">
                         <div class="stat-number">3</div>
-                        <div class="stat-label">Atendimentos</div>
+                        <div class="stat-label">Casos Reais</div>
                     </div>
                     <div class="stat-item">
-                        <div class="stat-number">36</div>
-                        <div class="stat-label">Pontos Máximos</div>
+                        <div class="stat-number">12</div>
+                        <div class="stat-label">Pontos por Caso</div>
                     </div>
                     <div class="stat-item">
                         <div class="stat-number">💡</div>
-                        <div class="stat-label">Insights</div>
+                        <div class="stat-label">Insights Práticos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">⭐</div>
+                        <div class="stat-label">Aprendizado Garantido</div>
                     </div>
                 </div>
             </div>
@@ -82,63 +101,109 @@
     </section>
 
     <!-- Como Funciona -->
-    <section id="como-funciona" class="section alt-bg">
+    <section id="como-funciona" class="section">
         <div class="container">
             <div class="section-header">
-                <h2>Como Funciona</h2>
-                <p>Analise os 3 casos reais e pratique seus conhecimentos da jornada de encantamento</p>
+                <h2>Como o Jogo Funciona</h2>
+                <p>Um método prático para desenvolver suas habilidades de atendimento</p>
             </div>
             
-            <div class="training-container">
-                <div class="training-scenario">
-                    <h3>🎯 Objetivo do Jogo</h3>
-                    <div class="scenario-content">
-                        <p>Com base no que você aprendeu na jornada de encantamento da fase <strong>Condutor Iniciante</strong>, analise os atendimentos e:</p>
-                        
-                        <div class="process-meta" style="margin: var(--spacing-lg) 0;">
+            <div class="process-grid">
+                <div class="process-card">
+                    <div class="process-header">
+                        <h3>1. Analise</h3>
+                        <div class="process-badge">🎯</div>
+                    </div>
+                    <div class="process-summary">
+                        <p>Leia transcrições reais de atendimentos e identifique onde as coisas deram errado</p>
+                        <div class="process-meta">
                             <div class="meta-item">
-                                <span class="meta-label">🎯</span>
-                                <span class="meta-value"><strong>IDENTIFICAR</strong> os pilares de atendimento ignorados</span>
-                            </div>
-                            <div class="meta-item">
-                                <span class="meta-label">💡</span>
-                                <span class="meta-value"><strong>DAR DICAS</strong> de como o atendente poderia ter agido</span>
-                            </div>
-                            <div class="meta-item">
-                                <span class="meta-label">📝</span>
-                                <span class="meta-value"><strong>JUSTIFICAR</strong> porque essas mudanças transformariam a experiência</span>
+                                <span class="meta-label">Foco</span>
+                                <span class="meta-value">Observação Crítica</span>
                             </div>
                         </div>
+                    </div>
+                </div>
 
+                <div class="process-card">
+                    <div class="process-header">
+                        <h3>2. Identifique</h3>
+                        <div class="process-badge">🔍</div>
+                    </div>
+                    <div class="process-summary">
+                        <p>Descubra quais pilares do atendimento foram ignorados em cada situação</p>
+                        <div class="process-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Foco</span>
+                                <span class="meta-value">Diagnóstico</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-header">
+                        <h3>3. Melhore</h3>
+                        <div class="process-badge">💡</div>
+                    </div>
+                    <div class="process-summary">
+                        <p>Proponha soluções práticas e justifique como elas transformariam a experiência</p>
+                        <div class="process-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Foco</span>
+                                <span class="meta-value">Solução</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="process-card">
+                    <div class="process-header">
+                        <h3>4. Evolua</h3>
+                        <div class="process-badge">🚀</div>
+                    </div>
+                    <div class="process-summary">
+                        <p>Desenvolva seu pensamento crítico e capacidade de resolver problemas complexos</p>
+                        <div class="process-meta">
+                            <div class="meta-item">
+                                <span class="meta-label">Foco</span>
+                                <span class="meta-value">Crescimento</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="training-container" style="margin-top: var(--spacing-2xl);">
+                <div class="training-scenario">
+                    <h3>🎯 Sistema de Pontuação</h3>
+                    <div class="scenario-content">
+                        <div class="feedback-metrics">
+                            <div class="metric">
+                                <span class="metric-label">Identificar Pilares Corretamente</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" style="width: 100%"></div>
+                                </div>
+                                <span class="metric-value">5 pontos</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Dar Dicas Práticas</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" style="width: 80%"></div>
+                                </div>
+                                <span class="metric-value">4 pontos</span>
+                            </div>
+                            <div class="metric">
+                                <span class="metric-label">Justificar Mudanças</span>
+                                <div class="metric-bar">
+                                    <div class="metric-fill" style="width: 60%"></div>
+                                </div>
+                                <span class="metric-value">3 pontos</span>
+                            </div>
+                        </div>
                         <div class="scenario-feedback">
-                            <h4>📊 Sistema de Pontuação</h4>
-                            <div class="feedback-metrics">
-                                <div class="metric">
-                                    <span class="metric-label">Identificou pilares corretamente</span>
-                                    <div class="metric-bar">
-                                        <div class="metric-fill" style="width: 100%"></div>
-                                    </div>
-                                    <span class="metric-value">5 pontos</span>
-                                </div>
-                                <div class="metric">
-                                    <span class="metric-label">Deu dicas práticas</span>
-                                    <div class="metric-bar">
-                                        <div class="metric-fill" style="width: 80%"></div>
-                                    </div>
-                                    <span class="metric-value">4 pontos</span>
-                                </div>
-                                <div class="metric">
-                                    <span class="metric-label">Justificou de forma clara</span>
-                                    <div class="metric-bar">
-                                        <div class="metric-fill" style="width: 60%"></div>
-                                    </div>
-                                    <span class="metric-value">3 pontos</span>
-                                </div>
-                            </div>
-                            <div class="feedback-tips">
-                                <h5>🏆 Total por caso: Até 12 pontos</h5>
-                                <p><strong>Pontuação máxima total: 36 pontos</strong></p>
-                            </div>
+                            <h4>🏆 Total: 12 pontos por caso</h4>
+                            <p>Desenvolva sua capacidade de análise crítica enquanto pratica situações reais do dia a dia do atendimento</p>
                         </div>
                     </div>
                 </div>
@@ -146,35 +211,33 @@
         </div>
     </section>
 
-    <!-- Atendimentos Section -->
-    <section id="atendimentos" class="section">
+    <!-- Casos Reais -->
+    <section id="casos" class="section alt-bg">
         <div class="container">
             <div class="section-header">
                 <h2>Casos Reais para Análise</h2>
-                <p>Analise os 3 atendimentos e registre suas observações</p>
+                <p>Pratique com situações autênticas do dia a dia do atendimento</p>
             </div>
 
             <!-- Carla - Caótica -->
             <div class="training-container" style="margin-bottom: var(--spacing-2xl);">
                 <div class="training-scenario">
                     <div class="scenario-header">
-                        <h3>Carla - Caótica</h3>
-                        <div class="scenario-difficulty easy">Medicamento Errado</div>
+                        <h3>💊 Caso 1: Medicamento Errado</h3>
+                        <div class="scenario-difficulty easy">Iniciante</div>
                     </div>
                     
                     <div class="scenario-content">
-                        <!-- Descrição do Caso -->
                         <div class="customer-profile">
-                            <div class="customer-avatar">💊</div>
+                            <div class="customer-avatar">😠</div>
                             <div class="customer-info">
-                                <h4>Situação: Cliente recebeu medicamento errado e está revoltado</h4>
-                                <p>⚠️ Erro grave: Anticoncepcional enviado no lugar de remédio para pressão</p>
+                                <h4>Cliente Recebeu Medicamento Errado</h4>
+                                <p>Anticoncepcional enviado no lugar de remédio para pressão - Situação crítica de saúde</p>
                             </div>
                         </div>
 
-                        <!-- Transcrição -->
                         <div class="transcricao-container">
-                            <h4>📄 Diálogo do Atendimento</h4>
+                            <h4>📄 Diálogo Completo do Atendimento</h4>
                             <div class="transcricao-content">
                                 <div class="message customer-message">
                                     <div class="message-avatar">👤</div>
@@ -287,30 +350,27 @@
                                 <div class="message customer-message">
                                     <div class="message-avatar">👤</div>
                                     <div class="message-content">
-                                        <p><strong>Cliente:</strong> "(desliga irritado)"</p>
+                                        <p><strong>Cliente:</strong> (desliga irritado)</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Análise do Usuário -->
                         <div class="analise-container">
-                            <h4>💡 Sua Análise - Carla Caótica</h4>
-                            <form class="analise-form" id="analiseForm1">
-                                <div class="form-group">
-                                    <label>1. QUAIS PILARES DE ATENDIMENTO FORAM IGNORADOS? (5 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Identifique os pilares como EMPATIA, AGILIDADE, SOLUÇÃO, etc..."></textarea>
+                            <h4>📝 Sua Área de Anotações</h4>
+                            <div class="anotacoes-area">
+                                <textarea class="anotacoes-input" placeholder="Onde Carla errou? Como ela poderia ter transformado essa situação? Quais pilares do atendimento foram violados?"></textarea>
+                                <div class="anotacoes-actions">
+                                    <button class="cta-button secondary" onclick="salvarAnotacao(1)">
+                                        <span>Salvar Rascunho</span>
+                                        <span class="icon">💾</span>
+                                    </button>
+                                    <button class="cta-button" onclick="limparAnotacao(1)">
+                                        <span>Limpar</span>
+                                        <span class="icon">🗑️</span>
+                                    </button>
                                 </div>
-                                <div class="form-group">
-                                    <label>2. DÊ DICAS PRÁTICAS: Como Carla poderia ter agido diferente? (4 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Descreva ações específicas que ela poderia ter tomado..."></textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>3. JUSTIFIQUE: Por que essas mudanças transformariam a experiência? (3 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Explique o impacto positivo das suas sugestões..."></textarea>
-                                </div>
-                                <button type="submit" class="cta-button">Salvar Minha Análise</button>
-                            </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -320,23 +380,21 @@
             <div class="training-container" style="margin-bottom: var(--spacing-2xl);">
                 <div class="training-scenario">
                     <div class="scenario-header">
-                        <h3>Robson - Robótico</h3>
-                        <div class="scenario-difficulty medium">Diagnóstico de Câncer</div>
+                        <h3>🏥 Caso 2: Diagnóstico Difícil</h3>
+                        <div class="scenario-difficulty medium">Intermediário</div>
                     </div>
                     
                     <div class="scenario-content">
-                        <!-- Descrição do Caso -->
                         <div class="customer-profile">
-                            <div class="customer-avatar">🏥</div>
+                            <div class="customer-avatar">😔</div>
                             <div class="customer-info">
-                                <h4>Situação: Cliente precisa agendar sessões de quimioterapia após diagnóstico recente</h4>
-                                <p>💔 Situação emocionalmente delicada exigindo sensibilidade extrema</p>
+                                <h4>Cliente com Diagnóstico de Câncer</h4>
+                                <p>Situação emocionalmente delicada exigindo máxima sensibilidade e empatia</p>
                             </div>
                         </div>
 
-                        <!-- Transcrição -->
                         <div class="transcricao-container">
-                            <h4>📄 Diálogo do Atendimento</h4>
+                            <h4>📄 Diálogo Completo do Atendimento</h4>
                             <div class="transcricao-content">
                                 <div class="message customer-message">
                                     <div class="message-avatar">👤</div>
@@ -395,7 +453,7 @@
                                 <div class="message agent-message">
                                     <div class="message-avatar">👨💼</div>
                                     <div class="message-content">
-                                        <p><strong>Robson:</strong> "Sim. Agora preciso verificar a cobertura. (pausa longa) Tá aqui. Seu plano cobre até 10 sessões por ano. Mais alguma coisa?"</p>
+                                        <p><strong>Robson:</strong> "Sim. Agora preciso verificar a cobertura. pausa longa Tá aqui. Seu plano cobre até 10 sessões por ano. Mais alguma coisa?"</p>
                                     </div>
                                 </div>
                                 <div class="message customer-message">
@@ -431,30 +489,27 @@
                                 <div class="message agent-message">
                                     <div class="message-avatar">👨💼</div>
                                     <div class="message-content">
-                                        <p><strong>Robson:</strong> "Ok. Tenha um bom dia. (desliga)"</p>
+                                        <p><strong>Robson:</strong> "Ok. Tenha um bom dia. desliga"</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Análise do Usuário -->
                         <div class="analise-container">
-                            <h4>💡 Sua Análise - Robson Robótico</h4>
-                            <form class="analise-form" id="analiseForm2">
-                                <div class="form-group">
-                                    <label>1. QUAIS PILARES DE ATENDIMENTO FORAM IGNORADOS? (5 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Identifique os pilares como EMPATIA, HUMANIZAÇÃO, SUPORTE, etc..."></textarea>
+                            <h4>📝 Sua Área de Anotações</h4>
+                            <div class="anotacoes-area">
+                                <textarea class="anotacoes-input" placeholder="Como Robson poderia ter demonstrado mais empatia? Que abordagem seria mais humana nessa situação?"></textarea>
+                                <div class="anotacoes-actions">
+                                    <button class="cta-button secondary" onclick="salvarAnotacao(2)">
+                                        <span>Salvar Rascunho</span>
+                                        <span class="icon">💾</span>
+                                    </button>
+                                    <button class="cta-button" onclick="limparAnotacao(2)">
+                                        <span>Limpar</span>
+                                        <span class="icon">🗑️</span>
+                                    </button>
                                 </div>
-                                <div class="form-group">
-                                    <label>2. DÊ DICAS PRÁTICAS: Como Robson poderia ter agido diferente? (4 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Descreva ações específicas que ele poderia ter tomado..."></textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>3. JUSTIFIQUE: Por que essas mudanças transformariam a experiência? (3 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Explique o impacto positivo das suas sugestões..."></textarea>
-                                </div>
-                                <button type="submit" class="cta-button">Salvar Minha Análise</button>
-                            </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -464,23 +519,21 @@
             <div class="training-container">
                 <div class="training-scenario">
                     <div class="scenario-header">
-                        <h3>Pedro - Padrão</h3>
-                        <div class="scenario-difficulty hard">Casamento Urgente</div>
+                        <h3>💒 Caso 3: Emergência no Casamento</h3>
+                        <div class="scenario-difficulty hard">Avançado</div>
                     </div>
                     
                     <div class="scenario-content">
-                        <!-- Descrição do Caso -->
                         <div class="customer-profile">
-                            <div class="customer-avatar">💒</div>
+                            <div class="customer-avatar">😰</div>
                             <div class="customer-info">
-                                <h4>Situação: Cliente ligando no dia do casamento porque o carro quebrou a caminho da cerimônia</h4>
-                                <p>🚨 Emergência: Cliente vai perder o próprio casamento se não for ajudado rapidamente</p>
+                                <h4>Cliente Preso no Trânsito no Dia do Casamento</h4>
+                                <p>Emergência que pode arruinar o dia mais importante da vida - Necessidade de solução criativa</p>
                             </div>
                         </div>
 
-                        <!-- Transcrição -->
                         <div class="transcricao-container">
-                            <h4>📄 Diálogo do Atendimento</h4>
+                            <h4>📄 Diálogo Completo do Atendimento</h4>
                             <div class="transcricao-content">
                                 <div class="message customer-message">
                                     <div class="message-avatar">👤</div>
@@ -551,18 +604,6 @@
                                 <div class="message agent-message">
                                     <div class="message-avatar">👨💼</div>
                                     <div class="message-content">
-                                        <p><strong>Pedro:</strong> "Compreendo a situação. Vou enviar o guincho mais próximo. Mais alguma coisa?"</p>
-                                    </div>
-                                </div>
-                                <div class="message customer-message">
-                                    <div class="message-avatar">👤</div>
-                                    <div class="message-content">
-                                        <p><strong>Cliente:</strong> "Mais alguma coisa?! Eu... eu não sei o que fazer... minha noiva vai achar que eu desisti..."</p>
-                                    </div>
-                                </div>
-                                <div class="message agent-message">
-                                    <div class="message-avatar">👨💼</div>
-                                    <div class="message-content">
                                         <p><strong>Pedro:</strong> "O senhor vai receber um SMS com o código de acionamento e pode acompanhar o guincho pelo app. Protocolo número 847392."</p>
                                     </div>
                                 </div>
@@ -581,30 +622,27 @@
                                 <div class="message customer-message">
                                     <div class="message-avatar">👤</div>
                                     <div class="message-content">
-                                        <p><strong>Cliente:</strong> "Bom dia... (desliga devastado)"</p>
+                                        <p><strong>Cliente:</strong> "Bom dia... desliga devastado"</p>
                                     </div>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Análise do Usuário -->
                         <div class="analise-container">
-                            <h4>💡 Sua Análise - Pedro Padrão</h4>
-                            <form class="analise-form" id="analiseForm3">
-                                <div class="form-group">
-                                    <label>1. QUAIS PILARES DE ATENDIMENTO FORAM IGNORADOS? (5 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Identifique os pilares como URGÊNCIA, SOLUÇÃO CRIATIVA, SUPORTE EMOCIONAL, etc..."></textarea>
+                            <h4>📝 Sua Área de Anotações</h4>
+                            <div class="anotacoes-area">
+                                <textarea class="anotacoes-input" placeholder="Que soluções criativas Pedro poderia ter oferecido? Como transformar essa emergência em uma experiência positiva?"></textarea>
+                                <div class="anotacoes-actions">
+                                    <button class="cta-button secondary" onclick="salvarAnotacao(3)">
+                                        <span>Salvar Rascunho</span>
+                                        <span class="icon">💾</span>
+                                    </button>
+                                    <button class="cta-button" onclick="limparAnotacao(3)">
+                                        <span>Limpar</span>
+                                        <span class="icon">🗑️</span>
+                                    </button>
                                 </div>
-                                <div class="form-group">
-                                    <label>2. DÊ DICAS PRÁTICAS: Como Pedro poderia ter agido diferente? (4 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Descreva ações específicas que ele poderia ter tomado..."></textarea>
-                                </div>
-                                <div class="form-group">
-                                    <label>3. JUSTIFIQUE: Por que essas mudanças transformariam a experiência? (3 pontos)</label>
-                                    <textarea class="form-input" rows="3" placeholder="Explique o impacto positivo das suas sugestões..."></textarea>
-                                </div>
-                                <button type="submit" class="cta-button">Salvar Minha Análise</button>
-                            </form>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -612,18 +650,162 @@
         </div>
     </section>
 
-    <!-- Minhas Análises -->
-    <section id="minhas-analises" class="section alt-bg">
+    <!-- Seção de Vídeos Educativos -->
+    <section id="videos" class="section">
         <div class="container">
             <div class="section-header">
-                <h2>Minhas Análises Salvas</h2>
-                <p>Revise e edite suas análises dos 3 casos</p>
+                <h2>Vídeos Educativos</h2>
+                <p>Aprenda com análises detalhadas de especialistas em atendimento</p>
             </div>
 
-            <div class="profile-container">
-                <div class="profile-content">
-                    <div class="analises-salvas" id="analisesSalvas">
-                        <p class="empty-state">Você ainda não salvou nenhuma análise. Escolha um caso acima e comece a praticar!</p>
+            <div class="videos-grid">
+                <div class="video-card">
+                    <a href="https://www.youtube.com/watch?v=alCBmhjmTWY" target="_blank" class="video-link">
+                        <div class="video-placeholder">
+                            <div class="video-thumbnail">
+                                <div class="play-button">▶️</div>
+                                <img src="https://img.youtube.com/vi/SEU_ID_DO_VIDEO_1/maxresdefault.jpg" alt="Análise Caso 1" class="video-image" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' viewBox=\'0 0 400 225\'><rect width=\'400\' height=\'225\' fill=\'%23DE0078\'/><text x=\'200\' y=\'120\' font-family=\'Arial\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\'>Análise: Medicamento Errado</text></svg>'">
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>💊 Análise do Caso 1: Medicamento Errado</h3>
+                            <p>Como transformar uma situação crítica em uma oportunidade de fidelização</p>
+                            <div class="video-meta">
+                                <span class="video-duration">15:23</span>
+                                <span class="video-level">Iniciante</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="video-card">
+                    <a href="https://www.youtube.com/watch?v=SEU_ID_DO_VIDEO_2" target="_blank" class="video-link">
+                        <div class="video-placeholder">
+                            <div class="video-thumbnail">
+                                <div class="play-button">▶️</div>
+                                <img src="https://img.youtube.com/vi/SEU_ID_DO_VIDEO_2/maxresdefault.jpg" alt="Análise Caso 2" class="video-image" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' viewBox=\'0 0 400 225\'><rect width=\'400\' height=\'225\' fill=\'%23007BFF\'/><text x=\'200\' y=\'120\' font-family=\'Arial\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\'>Análise: Diagnóstico Difícil</text></svg>'">
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>🏥 Análise do Caso 2: Diagnóstico Difícil</h3>
+                            <p>Técnicas de comunicação empática em situações emocionais complexas</p>
+                            <div class="video-meta">
+                                <span class="video-duration">22:45</span>
+                                <span class="video-level">Intermediário</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+
+                <div class="video-card">
+                    <a href="https://www.youtube.com/watch?v=SEU_ID_DO_VIDEO_3" target="_blank" class="video-link">
+                        <div class="video-placeholder">
+                            <div class="video-thumbnail">
+                                <div class="play-button">▶️</div>
+                                <img src="https://img.youtube.com/vi/SEU_ID_DO_VIDEO_3/maxresdefault.jpg" alt="Análise Caso 3" class="video-image" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' viewBox=\'0 0 400 225\'><rect width=\'400\' height=\'225\' fill=\'%2300A896\'/><text x=\'200\' y=\'120\' font-family=\'Arial\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\'>Análise: Emergência Casamento</text></svg>'">
+                            </div>
+                        </div>
+                        <div class="video-info">
+                            <h3>💒 Análise do Caso 3: Emergência no Casamento</h3>
+                            <p>Criatividade e proatividade para salvar momentos especiais</p>
+                            <div class="video-meta">
+                                <span class="video-duration">18:17</span>
+                                <span class="video-level">Avançado</span>
+                            </div>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefícios -->
+    <section id="beneficios" class="section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2>Benefícios do Treinamento</h2>
+                <p>Desenvolva habilidades essenciais para o atendimento de excelência</p>
+            </div>
+
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">🎯</div>
+                    <h3>Pensamento Crítico</h3>
+                    <p>Aprenda a analisar situações complexas e identificar oportunidades de melhoria</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">💬</div>
+                    <h3>Comunicação Eficaz</h3>
+                    <p>Desenvolva habilidades para se comunicar com clareza e empatia</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">🚀</div>
+                    <h3>Resolução de Problemas</h3>
+                    <p>Aprimore sua capacidade de encontrar soluções criativas para desafios reais</p>
+                </div>
+
+                <div class="benefit-card">
+                    <div class="benefit-icon">😊</div>
+                    <h3>Inteligência Emocional</h3>
+                    <p>Aprenda a lidar com as emoções dos clientes e manter a calma sob pressão</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contato -->
+    <section id="contato" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Pronto para Testar Seus Conhecimentos?</h2>
+                <p>Agora que você analisou os casos reais, é hora de mostrar o que aprendeu!</p>
+            </div>
+
+            <div class="cta-container">
+                <div class="cta-content">
+                    <h3>🎯 Responda o Formulário Oficial</h3>
+                    <p>Analise os 3 casos completos que você acabou de ver e compartilhe suas soluções criativas</p>
+                    
+                    <div class="cta-features">
+                        <div class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span>Analise os diálogos completos dos 3 casos</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span>Identifique onde os atendentes erraram</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span>Proponha soluções práticas e criativas</span>
+                        </div>
+                        <div class="feature-item">
+                            <span class="feature-icon">✅</span>
+                            <span>Receba feedback sobre suas análises</span>
+                        </div>
+                    </div>
+
+                    <div class="cta-actions">
+                        <a href="https://forms.office.com/r/MfzzVNViYA" target="_blank" class="cta-button large">
+                            <span>Responder Formulário Agora</span>
+                            <span class="icon">📝</span>
+                        </a>
+                        <p class="cta-note">
+                            ⏰ Leva apenas 10-15 minutos para completar - Use suas anotações como base!
+                        </p>
+                    </div>
+
+                    <div class="form-instructions">
+                        <h4>📋 Como Responder:</h4>
+                        <ol>
+                            <li>Leia atentamente cada caso completo acima</li>
+                            <li>Use a área de anotações para registrar seus insights</li>
+                            <li>Clique no botão acima para acessar o formulário</li>
+                            <li>Responda baseado nas suas análises dos 3 casos</li>
+                            <li>Envie e aguarde o feedback!</li>
+                        </ol>
                     </div>
                 </div>
             </div>
@@ -636,14 +818,26 @@
             <div class="footer-content">
                 <div class="footer-main">
                     <div class="footer-logo">
-                        <span class="logo-icon">M</span>
-                        <span class="logo-text">Me A Te Ajudar</span>
+                        <span class="logo-icon">💡</span>
+                        <span class="logo-text">Me Ajude a Te Ajudar</span>
                     </div>
-                    <p>Jogo educativo para desenvolvimento de habilidades em atendimento ao cliente</p>
+                    <p>Desenvolvendo habilidades de atendimento através da prática e reflexão</p>
+                    <div class="footer-social">
+                        <span>🎯 Aprenda. Pratique. Evolua.</span>
+                    </div>
+                </div>
+                <div class="footer-links">
+                    <a href="#home">Início</a>
+                    <a href="#como-funciona">Como Funciona</a>
+                    <a href="#casos">Casos</a>
+                    <a href="#beneficios">Benefícios</a>
                 </div>
                 <div class="footer-info">
-                    <p>Versão 1.0 - 2025</p>
-                    <p>Desenvolvido para praticar análise crítica 💡</p>
+                    <p>Versão 2.0 - 2025</p>
+                    <p>Desenvolvido com 💡 para agentes de atendimento</p>
+                    <div class="footer-status">
+                        <span class="status-online">● Disponível</span>
+                    </div>
                 </div>
             </div>
         </div>
