@@ -1,0 +1,656 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Me A Te Ajudar - Jogo de Análise de Atendimento</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23DE0078' rx='15'/><text x='50' y='60' font-family='Arial' font-size='40' fill='white' text-anchor='middle'>M</text></svg>">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="logo">
+                <span class="logo-icon">M</span>
+                <span class="logo-text">Me A Te Ajudar</span>
+            </div>
+            <nav class="nav">
+                <a href="#home" class="nav-link active">Início</a>
+                <a href="#como-funciona" class="nav-link">Como Funciona</a>
+                <a href="#atendimentos" class="nav-link">Atendimentos</a>
+                <a href="#minhas-analises" class="nav-link">Minhas Análises</a>
+            </nav>
+            <div class="header-controls">
+                <button class="theme-toggle" id="themeToggle" title="Alternar tema">
+                    <span class="theme-icon">🌙</span>
+                </button>
+            </div>
+            <button class="mobile-menu-btn">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Menu -->
+    <div class="mobile-menu">
+        <nav class="mobile-nav">
+            <a href="#home" class="mobile-nav-link active">Início</a>
+            <a href="#como-funciona" class="mobile-nav-link">Como Funciona</a>
+            <a href="#atendimentos" class="mobile-nav-link">Atendimentos</a>
+            <a href="#minhas-analises" class="mobile-nav-link">Minhas Análises</a>
+        </nav>
+    </div>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <div class="hero-background">
+            <div class="hero-shapes">
+                <div class="shape shape-1"></div>
+                <div class="shape shape-2"></div>
+                <div class="shape shape-3"></div>
+            </div>
+        </div>
+        <div class="container">
+            <div class="hero-content">
+                <div class="hero-badge">🎮 Jogo de Análise de Atendimento</div>
+                <h1 class="hero-title">
+                    <span class="title-line">Me A Te</span>
+                    <span class="title-line highlight">Ajudar</span>
+                </h1>
+                <p class="hero-subtitle">Analise situações reais de atendimento e descubra como melhorar a experiência do cliente</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-number">3</div>
+                        <div class="stat-label">Atendimentos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">36</div>
+                        <div class="stat-label">Pontos Máximos</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number">💡</div>
+                        <div class="stat-label">Insights</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Como Funciona -->
+    <section id="como-funciona" class="section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2>Como Funciona</h2>
+                <p>Analise os 3 casos reais e pratique seus conhecimentos da jornada de encantamento</p>
+            </div>
+            
+            <div class="training-container">
+                <div class="training-scenario">
+                    <h3>🎯 Objetivo do Jogo</h3>
+                    <div class="scenario-content">
+                        <p>Com base no que você aprendeu na jornada de encantamento da fase <strong>Condutor Iniciante</strong>, analise os atendimentos e:</p>
+                        
+                        <div class="process-meta" style="margin: var(--spacing-lg) 0;">
+                            <div class="meta-item">
+                                <span class="meta-label">🎯</span>
+                                <span class="meta-value"><strong>IDENTIFICAR</strong> os pilares de atendimento ignorados</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">💡</span>
+                                <span class="meta-value"><strong>DAR DICAS</strong> de como o atendente poderia ter agido</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-label">📝</span>
+                                <span class="meta-value"><strong>JUSTIFICAR</strong> porque essas mudanças transformariam a experiência</span>
+                            </div>
+                        </div>
+
+                        <div class="scenario-feedback">
+                            <h4>📊 Sistema de Pontuação</h4>
+                            <div class="feedback-metrics">
+                                <div class="metric">
+                                    <span class="metric-label">Identificou pilares corretamente</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 100%"></div>
+                                    </div>
+                                    <span class="metric-value">5 pontos</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Deu dicas práticas</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 80%"></div>
+                                    </div>
+                                    <span class="metric-value">4 pontos</span>
+                                </div>
+                                <div class="metric">
+                                    <span class="metric-label">Justificou de forma clara</span>
+                                    <div class="metric-bar">
+                                        <div class="metric-fill" style="width: 60%"></div>
+                                    </div>
+                                    <span class="metric-value">3 pontos</span>
+                                </div>
+                            </div>
+                            <div class="feedback-tips">
+                                <h5>🏆 Total por caso: Até 12 pontos</h5>
+                                <p><strong>Pontuação máxima total: 36 pontos</strong></p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Atendimentos Section -->
+    <section id="atendimentos" class="section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Casos Reais para Análise</h2>
+                <p>Analise os 3 atendimentos e registre suas observações</p>
+            </div>
+
+            <!-- Carla - Caótica -->
+            <div class="training-container" style="margin-bottom: var(--spacing-2xl);">
+                <div class="training-scenario">
+                    <div class="scenario-header">
+                        <h3>Carla - Caótica</h3>
+                        <div class="scenario-difficulty easy">Medicamento Errado</div>
+                    </div>
+                    
+                    <div class="scenario-content">
+                        <!-- Descrição do Caso -->
+                        <div class="customer-profile">
+                            <div class="customer-avatar">💊</div>
+                            <div class="customer-info">
+                                <h4>Situação: Cliente recebeu medicamento errado e está revoltado</h4>
+                                <p>⚠️ Erro grave: Anticoncepcional enviado no lugar de remédio para pressão</p>
+                            </div>
+                        </div>
+
+                        <!-- Transcrição -->
+                        <div class="transcricao-container">
+                            <h4>📄 Diálogo do Atendimento</h4>
+                            <div class="transcricao-content">
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Alô?! Vocês estão de BRINCADEIRA comigo?! Acabei de abrir a caixa do meu medicamento e veio TUDO ERRADO!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "Boa tarde, senhor. Qual o seu nome completo e CPF?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Carlos Alberto Mendes, CPF 123.456.789-00! Vocês mandaram anticoncepcional no lugar do meu remédio de pressão! EU SOU HOMEM! Eu poderia ter tomado isso sem olhar!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "Entendo sua insatisfação. Vou precisar do número do pedido para verificar."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Número do pedido?! Tá na caixa, espera... PED-98472. Isso é um absurdo! Eu tomo esse remédio TODO DIA, tá acabando e vocês mandam ANTICONCEPCIONAL?!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "Hm, sim, tô vendo aqui. Realmente houve uma divergência no sistema. Isso foi um erro do centro de distribuição."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "EU SEI QUE FOI ERRO! Eu quero saber como vocês vão resolver AGORA!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "Bem, o procedimento padrão é você devolver o produto incorreto pelos Correios usando o código de postagem que vou te passar, e aí reabrimos um novo pedido."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "CORREIOS?! Você quer que EU vá nos Correios resolver o erro de VOCÊS?! E o meu remédio que tá acabando?!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "É o procedimento, senhor. O novo pedido leva de 7 a 10 dias úteis após a postagem."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "7 A 10 DIAS?! Você tá maluca?! Meu remédio acaba EM TRÊS DIAS! Eu vou ficar sem medicamento por causa da incompetência de vocês?!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "Compreendo, mas infelizmente não posso acelerar o prazo do centro de distribuição. Você pode tentar comprar em uma farmácia física e depois pedir reembolso."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "REEMBOLSO?! Eu PAGO o plano justamente pra NÃO ter que desembolsar! Isso é um absurdo!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "Lamento pelo transtorno, senhor. Vou te passar o código de postagem: BR4829476283BR. Anota aí."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Eu não acredito nisso..."</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "Você anotou o código? Preciso confirmar."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "ANOTEI!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👩💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Carla:</strong> "Ok. Mais alguma coisa que eu possa ajudar?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "(desliga irritado)"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Análise do Usuário -->
+                        <div class="analise-container">
+                            <h4>💡 Sua Análise - Carla Caótica</h4>
+                            <form class="analise-form" id="analiseForm1">
+                                <div class="form-group">
+                                    <label>1. QUAIS PILARES DE ATENDIMENTO FORAM IGNORADOS? (5 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Identifique os pilares como EMPATIA, AGILIDADE, SOLUÇÃO, etc..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>2. DÊ DICAS PRÁTICAS: Como Carla poderia ter agido diferente? (4 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Descreva ações específicas que ela poderia ter tomado..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>3. JUSTIFIQUE: Por que essas mudanças transformariam a experiência? (3 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Explique o impacto positivo das suas sugestões..."></textarea>
+                                </div>
+                                <button type="submit" class="cta-button">Salvar Minha Análise</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Robson Robótico -->
+            <div class="training-container" style="margin-bottom: var(--spacing-2xl);">
+                <div class="training-scenario">
+                    <div class="scenario-header">
+                        <h3>Robson - Robótico</h3>
+                        <div class="scenario-difficulty medium">Diagnóstico de Câncer</div>
+                    </div>
+                    
+                    <div class="scenario-content">
+                        <!-- Descrição do Caso -->
+                        <div class="customer-profile">
+                            <div class="customer-avatar">🏥</div>
+                            <div class="customer-info">
+                                <h4>Situação: Cliente precisa agendar sessões de quimioterapia após diagnóstico recente</h4>
+                                <p>💔 Situação emocionalmente delicada exigindo sensibilidade extrema</p>
+                            </div>
+                        </div>
+
+                        <!-- Transcrição -->
+                        <div class="transcricao-container">
+                            <h4>📄 Diálogo do Atendimento</h4>
+                            <div class="transcricao-content">
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Oi, bom dia... Eu acabei de receber o diagnóstico de câncer e preciso começar o tratamento urgente. Meu médico pediu pra eu ligar aqui pra agendar as sessões de quimioterapia que o plano cobre. Vocês podem me ajudar?"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Robson:</strong> "Bom dia. Número da apólice?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "É... deixa eu ver aqui... (voz tremendo) É 847392-5. Desculpa, ainda estou meio em choque com tudo isso..."</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Robson:</strong> "Certo. Qual o procedimento?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Quimioterapia... o médico falou que são 6 sessões inicialmente. Eu tô muito nervosa, é a primeira vez que passo por isso..."</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Robson:</strong> "Entendi. Você tem o código do procedimento? Preciso do código TUSS."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Código? Eu... não sei... tenho só o pedido médico aqui. Você consegue ver pelo pedido?"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Robson:</strong> "Sem o código fica difícil. Dá uma olhada no papel se tem um número tipo 123456789."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "(silêncio) Tá... tem um número aqui... 3.01.04.15-0... é esse?"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Robson:</strong> "Sim. Agora preciso verificar a cobertura. (pausa longa) Tá aqui. Seu plano cobre até 10 sessões por ano. Mais alguma coisa?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Mas... como eu faço pra agendar? Eu posso escolher a clínica? Quanto tempo demora a autorização? Porque o médico falou que é urgente..."</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Robson:</strong> "Você precisa entrar no aplicativo, escolher a clínica credenciada e solicitar autorização. Demora até 3 dias úteis. Algo mais?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "(voz embargada) Mas eu não entendo nada desse aplicativo... vocês não podem fazer isso pra mim? Eu realmente não tô conseguindo pensar direito agora..."</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Robson:</strong> "A solicitação precisa ser feita pelo app ou presencialmente. Tem um tutorial no site. Posso te ajudar com mais alguma coisa?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "N-não... obrigada..."</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Robson:</strong> "Ok. Tenha um bom dia. (desliga)"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Análise do Usuário -->
+                        <div class="analise-container">
+                            <h4>💡 Sua Análise - Robson Robótico</h4>
+                            <form class="analise-form" id="analiseForm2">
+                                <div class="form-group">
+                                    <label>1. QUAIS PILARES DE ATENDIMENTO FORAM IGNORADOS? (5 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Identifique os pilares como EMPATIA, HUMANIZAÇÃO, SUPORTE, etc..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>2. DÊ DICAS PRÁTICAS: Como Robson poderia ter agido diferente? (4 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Descreva ações específicas que ele poderia ter tomado..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>3. JUSTIFIQUE: Por que essas mudanças transformariam a experiência? (3 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Explique o impacto positivo das suas sugestões..."></textarea>
+                                </div>
+                                <button type="submit" class="cta-button">Salvar Minha Análise</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Pedro Padrão -->
+            <div class="training-container">
+                <div class="training-scenario">
+                    <div class="scenario-header">
+                        <h3>Pedro - Padrão</h3>
+                        <div class="scenario-difficulty hard">Casamento Urgente</div>
+                    </div>
+                    
+                    <div class="scenario-content">
+                        <!-- Descrição do Caso -->
+                        <div class="customer-profile">
+                            <div class="customer-avatar">💒</div>
+                            <div class="customer-info">
+                                <h4>Situação: Cliente ligando no dia do casamento porque o carro quebrou a caminho da cerimônia</h4>
+                                <p>🚨 Emergência: Cliente vai perder o próprio casamento se não for ajudado rapidamente</p>
+                            </div>
+                        </div>
+
+                        <!-- Transcrição -->
+                        <div class="transcricao-container">
+                            <h4>📄 Diálogo do Atendimento</h4>
+                            <div class="transcricao-content">
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Alô?! Por favor, preciso de ajuda URGENTE!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Pedro:</strong> "Boa tarde, seguro auto, Pedro falando. CPF por favor?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "(voz nervosa) 123.456.789-00. Olha, meu carro quebrou aqui na Marginal e eu tô indo pro MEU CASAMENTO! A cerimônia é daqui 40 minutos!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Pedro:</strong> "Entendi. Qual o modelo do veículo e a placa?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Civic, placa ABC-1234. Você não entendeu, EU VOU CASAR DAQUI A POUCO! Minha noiva tá me ligando desesperada, os convidados já estão chegando!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Pedro:</strong> "Sim senhor, vou acionar o guincho. Qual o endereço exato?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Marginal Pinheiros, altura do km 18, pista expressa. Mas o guincho demora quanto tempo?! Eu PRECISO chegar lá!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Pedro:</strong> "O prazo médio é de 40 a 60 minutos dependendo do trânsito."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "40 A 60 MINUTOS?! Cara, eu vou perder meu casamento! Não tem como ser mais rápido?! É uma emergência!"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Pedro:</strong> "Infelizmente esse é o prazo padrão, senhor. Vou registrar como prioridade."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Prioridade?! Eu tô de TERNO aqui na beira da Marginal! (voz embargada) Eu não acredito que isso tá acontecendo... o dia mais importante da minha vida..."</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Pedro:</strong> "Compreendo a situação. Vou enviar o guincho mais próximo. Mais alguma coisa?"</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Mais alguma coisa?! Eu... eu não sei o que fazer... minha noiva vai achar que eu desisti..."</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Pedro:</strong> "O senhor vai receber um SMS com o código de acionamento e pode acompanhar o guincho pelo app. Protocolo número 847392."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Tá... tá bom... (voz derrotada)"</p>
+                                    </div>
+                                </div>
+                                <div class="message agent-message">
+                                    <div class="message-avatar">👨💼</div>
+                                    <div class="message-content">
+                                        <p><strong>Pedro:</strong> "Certo. Aguarde na lateral da via. Tenha um bom dia."</p>
+                                    </div>
+                                </div>
+                                <div class="message customer-message">
+                                    <div class="message-avatar">👤</div>
+                                    <div class="message-content">
+                                        <p><strong>Cliente:</strong> "Bom dia... (desliga devastado)"</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Análise do Usuário -->
+                        <div class="analise-container">
+                            <h4>💡 Sua Análise - Pedro Padrão</h4>
+                            <form class="analise-form" id="analiseForm3">
+                                <div class="form-group">
+                                    <label>1. QUAIS PILARES DE ATENDIMENTO FORAM IGNORADOS? (5 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Identifique os pilares como URGÊNCIA, SOLUÇÃO CRIATIVA, SUPORTE EMOCIONAL, etc..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>2. DÊ DICAS PRÁTICAS: Como Pedro poderia ter agido diferente? (4 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Descreva ações específicas que ele poderia ter tomado..."></textarea>
+                                </div>
+                                <div class="form-group">
+                                    <label>3. JUSTIFIQUE: Por que essas mudanças transformariam a experiência? (3 pontos)</label>
+                                    <textarea class="form-input" rows="3" placeholder="Explique o impacto positivo das suas sugestões..."></textarea>
+                                </div>
+                                <button type="submit" class="cta-button">Salvar Minha Análise</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Minhas Análises -->
+    <section id="minhas-analises" class="section alt-bg">
+        <div class="container">
+            <div class="section-header">
+                <h2>Minhas Análises Salvas</h2>
+                <p>Revise e edite suas análises dos 3 casos</p>
+            </div>
+
+            <div class="profile-container">
+                <div class="profile-content">
+                    <div class="analises-salvas" id="analisesSalvas">
+                        <p class="empty-state">Você ainda não salvou nenhuma análise. Escolha um caso acima e comece a praticar!</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-main">
+                    <div class="footer-logo">
+                        <span class="logo-icon">M</span>
+                        <span class="logo-text">Me A Te Ajudar</span>
+                    </div>
+                    <p>Jogo educativo para desenvolvimento de habilidades em atendimento ao cliente</p>
+                </div>
+                <div class="footer-info">
+                    <p>Versão 1.0 - 2025</p>
+                    <p>Desenvolvido para praticar análise crítica 💡</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <div id="toastContainer" class="toast-container"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
