@@ -85,7 +85,7 @@ class AnotacoesManager {
             texto: texto,
             data: new Date().toISOString()
         };
-        localStorage.setItem('meateajudar_anotacoes', JSON.stringify(anotacoes));
+        localStorage.setItem('meateajudar_anotações', JSON.stringify(anotacoes));
     }
 
     carregar(casoId) {
@@ -96,12 +96,12 @@ class AnotacoesManager {
     limpar(casoId) {
         const anotacoes = this.obterTodas();
         delete anotacoes[casoId];
-        localStorage.setItem('meateajudar_anotacoes', JSON.stringify(anotacoes));
+        localStorage.setItem('meateajudar_anotações', JSON.stringify(anotacoes));
     }
 
     obterTodas() {
         try {
-            return JSON.parse(localStorage.getItem('meateajudar_anotacoes')) || {};
+            return JSON.parse(localStorage.getItem('meateajudar_anotações')) || {};
         } catch {
             return {};
         }
@@ -120,110 +120,171 @@ class AnotacoesManager {
     }
 }
 
-// Sistema de Vídeos do YouTube
-class YouTubeManager {
+// Sistema de Áudio
+class AudioManager {
     constructor() {
-        this.videos = {
-            video1: {
-                id: 'tdv8MfZHRnE',
-                title: '💊 Caso 1: Medicamento Errado',
-                description: 'Análise completa do caso Carla Caótica - Como transformar uma situação crítica em oportunidade',
-                duration: '02:41',
-                level: 'Iniciante'
-            },
-            video2: {
-                id: 'DpD-Cn6dN_E',
-                title: '🏥 Caso 2: Diagnóstico Difícil',
-                description: 'Análise completa do caso Robson Robótico - Técnicas de comunicação empática',
-                duration: '03:11',
-                level: 'Intermediário'
-            },
-            video3: {
-                id: 'alCBmhjmTWY',
-                title: '💒 Caso 3: Emergência no Casamento',
-                description: 'Análise completa do caso Pedro Padrão - Criatividade e proatividade em emergências',
-                duration: '03:07',
-                level: 'Avançado'
-            }
-        };
+        this.audioPlayers = [];
         this.init();
     }
 
     init() {
-        this.carregarVideos();
+        this.carregarPlayers();
         this.configurarEventos();
+        this.prepararAudios();
     }
 
-    carregarVideos() {
-        const videoCards = document.querySelectorAll('.video-card');
+    carregarPlayers() {
+        const audioContainers = document.querySelectorAll('.audio-player');
         
-        videoCards.forEach((card, index) => {
-            const videoKey = `video${index + 1}`;
-            const videoData = this.videos[videoKey];
+        audioContainers.forEach((container, index) => {
+            const audioPlayer = {
+                container: container,
+                audio: container.querySelector('.audio-element'),
+                playPauseBtn: container.querySelector('.play-pause'),
+                progressBar: container.querySelector('.progress'),
+                progressContainer: container.querySelector('.progress-container'),
+                durationDisplay: container.querySelector('.audio-duration'),
+                volumeBtn: container.querySelector('.volume-btn'),
+                volumeSlider: container.querySelector('.volume-slider'),
+                isPlaying: false,
+                currentTime: 0
+            };
             
-            if (videoData && videoData.id) {
-                this.atualizarCard(card, videoData);
-            }
+            this.audioPlayers.push(audioPlayer);
+            this.configurarPlayer(audioPlayer, index);
         });
     }
 
-    atualizarCard(card, videoData) {
-        const link = card.querySelector('.video-link');
-        const thumbnail = card.querySelector('.video-image');
-        const titulo = card.querySelector('.video-info h3');
-        const descricao = card.querySelector('.video-info p');
-        const duracao = card.querySelector('.video-duration');
-        const nivel = card.querySelector('.video-level');
+    configurarPlayer(player, index) {
+        // Evento play/pause
+        player.playPauseBtn.addEventListener('click', () => {
+            this.togglePlayPause(player);
+        });
 
-        // Atualizar link do YouTube
-        link.href = `https://www.youtube.com/watch?v=${videoData.id}`;
-        
-        // Atualizar thumbnail (usando a API de thumbnails do YouTube)
-        thumbnail.src = `https://img.youtube.com/vi/${videoData.id}/maxresdefault.jpg`;
-        thumbnail.alt = videoData.title;
-        
-        // Atualizar conteúdo
-        titulo.textContent = videoData.title;
-        descricao.textContent = videoData.description;
-        duracao.textContent = videoData.duration;
-        nivel.textContent = videoData.level;
+        // Evento de progresso
+        player.progressContainer.addEventListener('click', (e) => {
+            this.setProgress(e, player);
+        });
+
+        // Evento de atualização de tempo
+        player.audio.addEventListener('timeupdate', () => {
+            this.updateProgress(player);
+        });
+
+        // Evento de término do áudio
+        player.audio.addEventListener('ended', () => {
+            this.resetPlayer(player);
+        });
+
+        // Evento de volume
+        player.volumeSlider.addEventListener('input', (e) => {
+            this.setVolume(e, player);
+        });
+
+        // Evento de mute/unmute
+        player.volumeBtn.addEventListener('click', () => {
+            this.toggleMute(player);
+        });
     }
 
-    configurarEventos() {
-        // Tracking de cliques nos vídeos (opcional)
-        document.querySelectorAll('.video-link').forEach(link => {
-            link.addEventListener('click', (e) => {
-                const videoTitle = e.currentTarget.querySelector('h3').textContent;
-                console.log(`Vídeo clicado: ${videoTitle}`);
-                
-                // Aqui você pode adicionar Google Analytics ou outro tracking
-                // gtag('event', 'video_click', { 'video_title': videoTitle });
+    prepararAudios() {
+        this.audioPlayers.forEach((player, index) => {
+            const casoId = index + 1;
+            player.audio.addEventListener('loadedmetadata', () => {
+                const duration = this.formatTime(player.audio.duration);
+                player.durationDisplay.textContent = duration;
+            });
+            
+            // Verificar se o áudio carregou
+            player.audio.addEventListener('canplaythrough', () => {
+                console.log(`Áudio do caso ${casoId} carregado com sucesso`);
+            });
+            
+            player.audio.addEventListener('error', (e) => {
+                console.error(`Erro ao carregar áudio do caso ${casoId}:`, e);
+                const notificacoes = new Notificacoes();
+                notificacoes.mostrar(`Erro ao carregar áudio do caso ${casoId}. Verifique se o arquivo existe.`, 'error');
             });
         });
     }
 
-    // Método para atualizar vídeos dinamicamente
-    atualizarVideo(cardIndex, novoVideoData) {
-        const videoCards = document.querySelectorAll('.video-card');
-        const card = videoCards[cardIndex];
+    togglePlayPause(player) {
+        if (player.audio.src === '') {
+            const notificacoes = new Notificacoes();
+            notificacoes.mostrar('Áudio não disponível', 'warning');
+            return;
+        }
+
+        if (player.isPlaying) {
+            player.audio.pause();
+            player.playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        } else {
+            player.audio.play();
+            player.playPauseBtn.innerHTML = '<i class="fas fa-pause"></i>';
+        }
+        player.isPlaying = !player.isPlaying;
+    }
+
+    updateProgress(player) {
+        const { duration, currentTime } = player.audio;
+        const progressPercent = (currentTime / duration) * 100;
+        player.progressBar.style.width = `${progressPercent}%`;
+        player.durationDisplay.textContent = this.formatTime(currentTime);
+    }
+
+    setProgress(e, player) {
+        const width = player.progressContainer.clientWidth;
+        const clickX = e.offsetX;
+        const duration = player.audio.duration;
         
-        if (card && novoVideoData) {
-            this.videos[`video${cardIndex + 1}`] = {
-                ...this.videos[`video${cardIndex + 1}`],
-                ...novoVideoData
-            };
-            this.atualizarCard(card, this.videos[`video${cardIndex + 1}`]);
+        player.audio.currentTime = (clickX / width) * duration;
+    }
+
+    setVolume(e, player) {
+        const volume = e.target.value / 100;
+        player.audio.volume = volume;
+        
+        // Atualizar ícone do volume
+        if (volume === 0) {
+            player.volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+        } else if (volume < 0.5) {
+            player.volumeBtn.innerHTML = '<i class="fas fa-volume-down"></i>';
+        } else {
+            player.volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
         }
     }
 
-    // Método para adicionar novo vídeo
-    adicionarVideo(videoData) {
-        const videoKeys = Object.keys(this.videos);
-        const novoIndex = videoKeys.length + 1;
-        this.videos[`video${novoIndex}`] = videoData;
+    toggleMute(player) {
+        player.audio.muted = !player.audio.muted;
         
-        // Aqui você pode adicionar lógica para criar um novo card dinamicamente
-        console.log('Novo vídeo adicionado:', videoData);
+        if (player.audio.muted) {
+            player.volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+        } else {
+            const volume = player.audio.volume;
+            if (volume === 0) {
+                player.volumeBtn.innerHTML = '<i class="fas fa-volume-mute"></i>';
+            } else if (volume < 0.5) {
+                player.volumeBtn.innerHTML = '<i class="fas fa-volume-down"></i>';
+            } else {
+                player.volumeBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
+            }
+        }
+    }
+
+    resetPlayer(player) {
+        player.audio.currentTime = 0;
+        player.playPauseBtn.innerHTML = '<i class="fas fa-play"></i>';
+        player.isPlaying = false;
+        player.progressBar.style.width = '0%';
+        player.durationDisplay.textContent = '00:00';
+    }
+
+    formatTime(seconds) {
+        if (isNaN(seconds)) return '00:00';
+        
+        const mins = Math.floor(seconds / 60);
+        const secs = Math.floor(seconds % 60);
+        return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
     }
 }
 
@@ -236,7 +297,7 @@ function inicializarApp() {
     // Inicializar sistemas
     const temaManager = new TemaManager();
     const anotacoesManager = new AnotacoesManager();
-    const youtubeManager = new YouTubeManager();
+    const audioManager = new AudioManager();
     
     // Configurar navegação
     inicializarNavegacao();

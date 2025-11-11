@@ -5,8 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Me Ajude a Te Ajudar - Jogo de Análise de Atendimento</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23DE0078' rx='15'/><text x='50' y='60' font-family='Arial' font-size='40' fill='white' text-anchor='middle'>M</text></svg>">
+    <link rel="icon" type="image/x-icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' fill='%23ff0080' rx='15'/><text x='50' y='60' font-family='Arial' font-size='40' fill='white' text-anchor='middle'>M</text></svg>">
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 </head>
 <body>
     <!-- Header -->
@@ -20,7 +21,6 @@
                 <a href="#home" class="nav-link active">Início</a>
                 <a href="#como-funciona" class="nav-link">Como Funciona</a>
                 <a href="#casos" class="nav-link">Casos</a>
-                <a href="#videos" class="nav-link">Vídeos</a>
                 <a href="#beneficios" class="nav-link">Benefícios</a>
                 <a href="#contato" class="nav-link">Contato</a>
             </nav>
@@ -43,7 +43,6 @@
             <a href="#home" class="mobile-nav-link active">Início</a>
             <a href="#como-funciona" class="mobile-nav-link">Como Funciona</a>
             <a href="#casos" class="mobile-nav-link">Casos</a>
-            <a href="#videos" class="mobile-nav-link">Vídeos</a>
             <a href="#beneficios" class="mobile-nav-link">Benefícios</a>
             <a href="#contato" class="mobile-nav-link">Contato</a>
         </nav>
@@ -60,7 +59,6 @@
         </div>
         <div class="container">
             <div class="hero-content">
-                <div class="hero-badge">🎮 Jogo Educativo de Atendimento</div>
                 <h1 class="hero-title">
                     <span class="title-line">Me Ajude a</span>
                     <span class="title-line highlight">Te Ajudar</span>
@@ -236,6 +234,34 @@
                             </div>
                         </div>
 
+                        <!-- Áudio Player -->
+                        <div class="audio-container">
+                            <h4>🎧 Ouça a Ligação</h4>
+                            <div class="audio-player">
+                                <div class="audio-info">
+                                    <div class="audio-title">Caso 1 - Medicamento Errado</div>
+                                    <div class="audio-duration">00:00</div>
+                                </div>
+                                <div class="audio-controls">
+                                    <button class="audio-btn play-pause">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <div class="progress-container">
+                                        <div class="progress-bar">
+                                            <div class="progress"></div>
+                                        </div>
+                                    </div>
+                                    <div class="volume-control">
+                                        <button class="audio-btn volume-btn">
+                                            <i class="fas fa-volume-up"></i>
+                                        </button>
+                                        <input type="range" class="volume-slider" min="0" max="100" value="80">
+                                    </div>
+                                </div>
+                                <audio class="audio-element" preload="metadata" src="audio/caso1-medicamento-errado.mp3"></audio>
+                            </div>
+                        </div>
+
                         <div class="transcricao-container">
                             <h4>📄 Diálogo Completo do Atendimento</h4>
                             <div class="transcricao-content">
@@ -393,6 +419,34 @@
                             </div>
                         </div>
 
+                        <!-- Áudio Player -->
+                        <div class="audio-container">
+                            <h4>🎧 Ouça a Ligação</h4>
+                            <div class="audio-player">
+                                <div class="audio-info">
+                                    <div class="audio-title">Caso 2 - Diagnóstico Difícil</div>
+                                    <div class="audio-duration">00:00</div>
+                                </div>
+                                <div class="audio-controls">
+                                    <button class="audio-btn play-pause">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <div class="progress-container">
+                                        <div class="progress-bar">
+                                            <div class="progress"></div>
+                                        </div>
+                                    </div>
+                                    <div class="volume-control">
+                                        <button class="audio-btn volume-btn">
+                                            <i class="fas fa-volume-up"></i>
+                                        </button>
+                                        <input type="range" class="volume-slider" min="0" max="100" value="80">
+                                    </div>
+                                </div>
+                                <audio class="audio-element" preload="metadata" src="audio/caso2-diagnostico-dificil.mp3"></audio>
+                            </div>
+                        </div>
+
                         <div class="transcricao-container">
                             <h4>📄 Diálogo Completo do Atendimento</h4>
                             <div class="transcricao-content">
@@ -532,6 +586,34 @@
                             </div>
                         </div>
 
+                        <!-- Áudio Player -->
+                        <div class="audio-container">
+                            <h4>🎧 Ouça a Ligação</h4>
+                            <div class="audio-player">
+                                <div class="audio-info">
+                                    <div class="audio-title">Caso 3 - Emergência no Casamento</div>
+                                    <div class="audio-duration">00:00</div>
+                                </div>
+                                <div class="audio-controls">
+                                    <button class="audio-btn play-pause">
+                                        <i class="fas fa-play"></i>
+                                    </button>
+                                    <div class="progress-container">
+                                        <div class="progress-bar">
+                                            <div class="progress"></div>
+                                        </div>
+                                    </div>
+                                    <div class="volume-control">
+                                        <button class="audio-btn volume-btn">
+                                            <i class="fas fa-volume-up"></i>
+                                        </button>
+                                        <input type="range" class="volume-slider" min="0" max="100" value="80">
+                                    </div>
+                                </div>
+                                <audio class="audio-element" preload="metadata" src="audio/caso3-emergencia-casamento.mp3"></audio>
+                            </div>
+                        </div>
+
                         <div class="transcricao-container">
                             <h4>📄 Diálogo Completo do Atendimento</h4>
                             <div class="transcricao-content">
@@ -645,78 +727,6 @@
                             </div>
                         </div>
                     </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Seção de Vídeos Educativos -->
-    <section id="videos" class="section">
-        <div class="container">
-            <div class="section-header">
-                <h2>Vídeos Educativos</h2>
-                <p>Aprenda com análises detalhadas de especialistas em atendimento</p>
-            </div>
-
-            <div class="videos-grid">
-                <!-- Caso 1 - Medicamento Errado -->
-                <div class="video-card">
-                    <a href="https://www.youtube.com/watch?v=tdv8MfZHRnE" target="_blank" class="video-link">
-                        <div class="video-placeholder">
-                            <div class="video-thumbnail">
-                                <div class="play-button">▶️</div>
-                                <img src="https://img.youtube.com/vi/tdv8MfZHRnE/maxresdefault.jpg" alt="Análise Caso 1: Medicamento Errado" class="video-image" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' viewBox=\'0 0 400 225\'><rect width=\'400\' height=\'225\' fill=\'%23DE0078\'/><text x=\'200\' y=\'120\' font-family=\'Arial\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\'>Análise: Medicamento Errado</text></svg>'">
-                            </div>
-                        </div>
-                        <div class="video-info">
-                            <h3>💊 Caso 1: Medicamento Errado</h3>
-                            <p>Análise completa do caso Carla Caótica - Como transformar uma situação crítica em oportunidade</p>
-                            <div class="video-meta">
-                                <span class="video-duration">02:41</span>
-                                <span class="video-level">Iniciante</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Caso 2 - Diagnóstico Difícil -->
-                <div class="video-card">
-                    <a href="https://www.youtube.com/watch?v=DpD-Cn6dN_E" target="_blank" class="video-link">
-                        <div class="video-placeholder">
-                            <div class="video-thumbnail">
-                                <div class="play-button">▶️</div>
-                                <img src="https://img.youtube.com/vi/DpD-Cn6dN_E/maxresdefault.jpg" alt="Análise Caso 2: Diagnóstico Difícil" class="video-image" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' viewBox=\'0 0 400 225\'><rect width=\'400\' height=\'225\' fill=\'%23007BFF\'/><text x=\'200\' y=\'120\' font-family=\'Arial\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\'>Análise: Diagnóstico Difícil</text></svg>'">
-                            </div>
-                        </div>
-                        <div class="video-info">
-                            <h3>🏥 Caso 2: Diagnóstico Difícil</h3>
-                            <p>Análise completa do caso Robson Robótico - Técnicas de comunicação empática</p>
-                            <div class="video-meta">
-                                <span class="video-duration">03:11</span>
-                                <span class="video-level">Intermediário</span>
-                            </div>
-                        </div>
-                    </a>
-                </div>
-
-                <!-- Caso 3 - Emergência no Casamento -->
-                <div class="video-card">
-                    <a href="https://www.youtube.com/watch?v=alCBmhjmTWY" target="_blank" class="video-link">
-                        <div class="video-placeholder">
-                            <div class="video-thumbnail">
-                                <div class="play-button">▶️</div>
-                                <img src="https://img.youtube.com/vi/alCBmhjmTWY/maxresdefault.jpg" alt="Análise Caso 3: Emergência no Casamento" class="video-image" onerror="this.src='data:image/svg+xml,<svg xmlns=\'http://www.w3.org/2000/svg\' width=\'400\' height=\'225\' viewBox=\'0 0 400 225\'><rect width=\'400\' height=\'225\' fill=\'%2300A896\'/><text x=\'200\' y=\'120\' font-family=\'Arial\' font-size=\'24\' fill=\'white\' text-anchor=\'middle\'>Análise: Emergência Casamento</text></svg>'">
-                            </div>
-                        </div>
-                        <div class="video-info">
-                            <h3>💒 Caso 3: Emergência no Casamento</h3>
-                            <p>Análise completa do caso Pedro Padrão - Criatividade e proatividade em emergências</p>
-                            <div class="video-meta">
-                                <span class="video-duration">02:07</span>
-                                <span class="video-level">Avançado</span>
-                            </div>
-                        </div>
-                    </a>
                 </div>
             </div>
         </div>
