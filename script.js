@@ -123,39 +123,107 @@ class AnotacoesManager {
 // Sistema de Vídeos do YouTube
 class YouTubeManager {
     constructor() {
-        this.videoCards = document.querySelectorAll('.video-card');
+        this.videos = {
+            video1: {
+                id: 'tdv8MfZHRnE',
+                title: '💊 Caso 1: Medicamento Errado',
+                description: 'Análise completa do caso Carla Caótica - Como transformar uma situação crítica em oportunidade',
+                duration: '02:41',
+                level: 'Iniciante'
+            },
+            video2: {
+                id: 'DpD-Cn6dN_E',
+                title: '🏥 Caso 2: Diagnóstico Difícil',
+                description: 'Análise completa do caso Robson Robótico - Técnicas de comunicação empática',
+                duration: '03:11',
+                level: 'Intermediário'
+            },
+            video3: {
+                id: 'alCBmhjmTWY',
+                title: '💒 Caso 3: Emergência no Casamento',
+                description: 'Análise completa do caso Pedro Padrão - Criatividade e proatividade em emergências',
+                duration: '03:07',
+                level: 'Avançado'
+            }
+        };
         this.init();
     }
 
     init() {
+        this.carregarVideos();
         this.configurarEventos();
     }
 
+    carregarVideos() {
+        const videoCards = document.querySelectorAll('.video-card');
+        
+        videoCards.forEach((card, index) => {
+            const videoKey = `video${index + 1}`;
+            const videoData = this.videos[videoKey];
+            
+            if (videoData && videoData.id) {
+                this.atualizarCard(card, videoData);
+            }
+        });
+    }
+
+    atualizarCard(card, videoData) {
+        const link = card.querySelector('.video-link');
+        const thumbnail = card.querySelector('.video-image');
+        const titulo = card.querySelector('.video-info h3');
+        const descricao = card.querySelector('.video-info p');
+        const duracao = card.querySelector('.video-duration');
+        const nivel = card.querySelector('.video-level');
+
+        // Atualizar link do YouTube
+        link.href = `https://www.youtube.com/watch?v=${videoData.id}`;
+        
+        // Atualizar thumbnail (usando a API de thumbnails do YouTube)
+        thumbnail.src = `https://img.youtube.com/vi/${videoData.id}/maxresdefault.jpg`;
+        thumbnail.alt = videoData.title;
+        
+        // Atualizar conteúdo
+        titulo.textContent = videoData.title;
+        descricao.textContent = videoData.description;
+        duracao.textContent = videoData.duration;
+        nivel.textContent = videoData.level;
+    }
+
     configurarEventos() {
-        this.videoCards.forEach(card => {
-            card.addEventListener('click', (e) => {
-                if (e.target.closest('.video-link')) {
-                    // O link já está configurado no HTML, então não precisamos fazer nada
-                    console.log('Redirecionando para o YouTube...');
-                }
+        // Tracking de cliques nos vídeos (opcional)
+        document.querySelectorAll('.video-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                const videoTitle = e.currentTarget.querySelector('h3').textContent;
+                console.log(`Vídeo clicado: ${videoTitle}`);
+                
+                // Aqui você pode adicionar Google Analytics ou outro tracking
+                // gtag('event', 'video_click', { 'video_title': videoTitle });
             });
         });
     }
 
-    // Método para atualizar links de vídeos dinamicamente
-    atualizarVideo(idDoCard, idDoVideo, titulo, descricao) {
-        const videoCard = document.querySelector(`#${idDoCard}`);
-        if (videoCard) {
-            const link = videoCard.querySelector('.video-link');
-            const thumbnail = videoCard.querySelector('.video-image');
-            const tituloElement = videoCard.querySelector('.video-info h3');
-            const descricaoElement = videoCard.querySelector('.video-info p');
-            
-            link.href = `https://www.youtube.com/watch?v=${idDoVideo}`;
-            thumbnail.src = `https://img.youtube.com/vi/${idDoVideo}/maxresdefault.jpg`;
-            tituloElement.textContent = titulo;
-            descricaoElement.textContent = descricao;
+    // Método para atualizar vídeos dinamicamente
+    atualizarVideo(cardIndex, novoVideoData) {
+        const videoCards = document.querySelectorAll('.video-card');
+        const card = videoCards[cardIndex];
+        
+        if (card && novoVideoData) {
+            this.videos[`video${cardIndex + 1}`] = {
+                ...this.videos[`video${cardIndex + 1}`],
+                ...novoVideoData
+            };
+            this.atualizarCard(card, this.videos[`video${cardIndex + 1}`]);
         }
+    }
+
+    // Método para adicionar novo vídeo
+    adicionarVideo(videoData) {
+        const videoKeys = Object.keys(this.videos);
+        const novoIndex = videoKeys.length + 1;
+        this.videos[`video${novoIndex}`] = videoData;
+        
+        // Aqui você pode adicionar lógica para criar um novo card dinamicamente
+        console.log('Novo vídeo adicionado:', videoData);
     }
 }
 
@@ -245,12 +313,3 @@ function inicializarNavegacao() {
 
 // Inicializar tema
 const temaManager = new TemaManager();
-
-// Exemplo de como usar o YouTubeManager para atualizar vídeos dinamicamente:
-// const youtubeManager = new YouTubeManager();
-// youtubeManager.atualizarVideo(
-//     'video-card-1', 
-//     'SEU_ID_DO_VIDEO', 
-//     'Novo Título do Vídeo', 
-//     'Nova descrição do vídeo'
-// );
